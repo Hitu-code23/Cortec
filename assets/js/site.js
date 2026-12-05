@@ -5,7 +5,7 @@ const html=document.documentElement;
 const CFG=window.CX_CFG||{};
 const R=html.dataset.root||'';
 const LR=html.dataset.lroot||R;
-const lang=html.lang==='ar'?'ar':'en';
+const lang=html.lang==='ar'?'ar':(String(html.lang||'').slice(0,2)==='zh'?'zh':'en');
 const hasG=!!(window.gsap&&window.ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -276,11 +276,11 @@ tabFilter('#aTabs','#aGrid .art','a',pager('aGrid'));
 const pjgrid=$('#pjgrid');let pjCat='all';
 function renderProjects(){
   $('#pjTabs').innerHTML=PJCATS.map(c=>`<button type="button" class="fbtn${c.id===pjCat?' on':''}" data-pj="${c.id}">${c[lang]}</button>`).join('');
-  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${p.t[lang].replace(/"/g,'&quot;')}"><img src="${p.img}" alt="" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]}</span><span>${p.loc[lang]}</span></div><h3>${p.t[lang]}</h3></article>`).join('');
+  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${(p.t[lang]||p.t.en).replace(/"/g,'&quot;')}"><img src="${p.img}" alt="" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</span><span>${(p.loc[lang]||p.loc.en)}</span></div><h3>${(p.t[lang]||p.t.en)}</h3></article>`).join('');
 }
 function openCase(i){
   const p=PROJECTS[i];
-  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt=""></div><div class="cs__b"><span class="eyebrow"><i></i>${ui('cs')} · ${p.loc[lang]}</span><h3>${p.t[lang]}</h3><p class="lead" style="margin-bottom:22px">${p.d[lang]}</p><div class="cs__cols"><div><h4>${ui('ind')}</h4><p>${PJCATS.find(c=>c.id===p.c)[lang]}</p></div><div><h4>${lang==='ar'?'الموقع':'Location'}</h4><p>${p.loc[lang]}</p></div><div><h4>${lang==='ar'?'المنتج':'Product'}</h4><p class="ltr">${p.p}</p></div></div><div class="cs__foot"><a class="btn btn--line" href="${R+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a><a class="btn" href="${contactUrl('consult')}" data-consult><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt=""></div><div class="cs__b"><span class="eyebrow"><i></i>${ui('cs')} · ${(p.loc[lang]||p.loc.en)}</span><h3>${(p.t[lang]||p.t.en)}</h3><p class="lead" style="margin-bottom:22px">${p.d[lang]}</p><div class="cs__cols"><div><h4>${ui('ind')}</h4><p>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</p></div><div><h4>${lang==='ar'?'الموقع':'Location'}</h4><p>${(p.loc[lang]||p.loc.en)}</p></div><div><h4>${lang==='ar'?'المنتج':'Product'}</h4><p class="ltr">${p.p}</p></div></div><div class="cs__foot"><a class="btn btn--line" href="${R+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a><a class="btn" href="${contactUrl('consult')}" data-consult><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
   openOvl('#csModal');
 }
 if(pjgrid){
@@ -306,7 +306,7 @@ function openDrawer(type,i){
   let h='';
   if(type==='sol'){
     const d=SOLS[i-1];
-    h=`<div class="dr__img"><img src="${d.img}" alt=""><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('sol')}</span><h3>${t('s'+i+'.t')}</h3><p>${t('s'+i+'.p')}</p><h4>${ui('incl')}</h4><ul class="dr__list">${d.inc[lang].map(x=>`<li>${CHECK}<span>${x}</span></li>`).join('')}</ul><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+SOLR[i-1]}"><span class="t"><span>${ui('more')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+    h=`<div class="dr__img"><img src="${d.img}" alt=""><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('sol')}</span><h3>${t('s'+i+'.t')}</h3><p>${t('s'+i+'.p')}</p><h4>${ui('incl')}</h4><ul class="dr__list">${(d.inc[lang]||d.inc.en).map(x=>`<li>${CHECK}<span>${x}</span></li>`).join('')}</ul><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+SOLR[i-1]}"><span class="t"><span>${ui('more')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
   }else{
     const d=INDS[i-1];
     h=`<div class="dr__img"><img src="${d.img}" alt=""><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('ind')}</span><h3>${t('i'+i+'.t')}</h3><p>${t('i'+i+'.p')}</p><h4>${ui('apps')}</h4><div class="dr__chips">${['a','b','c'].map(k=>`<span>${t('i'+i+'.'+k)}</span>`).join('')}</div><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+(INDR[d.route]||'industries/')}"><span class="t"><span>${ui('more')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
@@ -746,7 +746,7 @@ if(marq&&!mob)ScrollTrigger.create({onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s
 (()=>{
   const T=lang==='ar'?{dl:'تنزيل',close:'إغلاق',load:'جارٍ تحميل المستند…',page:'صفحة',of:'من',fail:'تعذّر عرض المعاينة هنا.',failb:'يمكنك تنزيل الملف بدلاً من ذلك.'}
                      :{dl:'Download',close:'Close',load:'Loading document…',page:'Page',of:'of',fail:'The preview can’t be shown here.',failb:'You can download the file instead.'};
-  const PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  const PJ=R+'assets/js/pdfjs/';
   let lib=null,box,body,ttl,cnt,dlb,lastFocus=null,token=0,io=null;
   const loadLib=()=>lib||(lib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=PJ+'pdf.min.js';sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)}));
   const isPdf=a=>{try{const u=new URL(a.href,location.href);return /\.pdf$/i.test(u.pathname)}catch(e){return false}};
