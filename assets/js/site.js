@@ -859,3 +859,40 @@ addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash)setTimeout
     if(e.key==='ArrowDown'){e.preventDefault();show(cur+1)}
   });
 })();
+
+/* ---------- home hero slider (Look & Feel layout) ---------- */
+(function(){
+  var box=document.getElementById('hxData');
+  if(!box) return;
+  var ts=[].slice.call(box.querySelectorAll('template'));
+  if(!ts.length) return;
+  var stage=document.querySelector('.hx__stage'),
+      h=document.getElementById('hxH'),
+      p=document.getElementById('hxP'),
+      go=document.getElementById('hxGo'),
+      ind=document.getElementById('hxI'),
+      cur=0, busy=false;
+  if(!stage||!h||!p) return;
+
+  function show(n){
+    n=(n%ts.length+ts.length)%ts.length;
+    if(n===cur||busy) return;
+    busy=true; cur=n;
+    var t=ts[n], b1=t.content.querySelector('b'), i1=t.content.querySelector('i');
+    stage.classList.add('sw');
+    setTimeout(function(){
+      if(b1) h.innerHTML=b1.innerHTML;
+      if(i1) p.innerHTML=i1.innerHTML;
+      if(go&&t.getAttribute('data-href')) go.setAttribute('href',t.getAttribute('data-href'));
+      if(ind) ind.textContent=String(n+1);
+      stage.classList.remove('sw');
+      busy=false;
+    },300);
+  }
+
+  [].forEach.call(document.querySelectorAll('button[data-hx]'),function(btn){
+    btn.addEventListener('click',function(){
+      show(cur+parseInt(btn.getAttribute('data-hx'),10));
+    });
+  });
+})();

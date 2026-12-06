@@ -37,16 +37,6 @@
 <body>
 <a class="skip" href="#top">تخطَّ إلى المحتوى</a>
 
-<div class="loader intro" id="loader" role="presentation">
-<canvas aria-hidden="true" id="introCv"></canvas>
-<div class="intro__copy">
-<svg aria-hidden="true" class="intro__logo" viewbox="0 0 186.24 38.65"><use href="../assets/img/sprite.svg#lg"></use></svg>
-<span class="intro__k" data-i18n="intro.k">حماية VpCI® بالطور البخاري</span>
-<p class="intro__h" data-i18n="intro.h">درعٌ غير مرئي يحمي كل أصل.</p>
-</div>
-<button class="intro__skip" data-i18n="intro.skip" id="introSkip" type="button">تخطَّ المقدمة</button>
-<div class="loader__bar"><i id="ldBar"></i></div>
-</div>
 <div class="curtain" id="curtain"><svg viewbox="0 0 186.24 38.65"><use href="../assets/img/sprite.svg#lg"></use></svg></div>
 <div class="cur" id="cur"><span>عرض</span></div>
 <header class="hdr" id="hdr">
@@ -74,42 +64,46 @@
 </div>
 <main id="top" tabindex="-1">
 <!-- HERO -->
-<section class="hero">
-<div class="hero__grid"></div><div class="hero__glow"></div>
-<div class="wrap" style="position:relative">
-<span class="eyebrow" data-fade=""><i></i><span data-i18n="hero.eye">التحكم في التآكل · الشرق الأوسط وشمال أفريقيا</span></span>
-<h1 class="h-xl" data-i18n="hero.h" data-split="">نحمي <b>الصناعة.</b> ونصون <b class="g">الكوكب.</b></h1>
-<div class="hero__row">
-<div>
-<p class="lead" data-fade="" data-i18n="hero.p">تقنيات VpCI® وMCI® الصديقة للبيئة التي تطيل عمر أصول النفط والغاز والبنية التحتية والطاقة والقطاع البحري والدفاع — بهندسة ودعم من جبل علي، دبي.</p>
-<div class="hero__ctas" data-fade="">
-<a class="btn" href="../contact/?type=consult#contact"><span class="t"><span data-i18n="cta.engineer">تحدّث إلى مهندس</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-<a class="btn btn--line" data-quote="" href="../ar/contact/?type=quote#contact"><span class="t"><span data-i18n="cta.quote">اطلب عرض سعر</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<section class="hx" aria-label="Cortec Middle East">
+<div class="hx__media"><img alt="Cortec Middle East engineers on site" decoding="async" fetchpriority="high" height="871" id="hxImg" sizes="100vw" src="../wp-content/uploads/2026/08/Cortec-middle-east-1-1536x871.png" srcset="../wp-content/uploads/2026/08/Cortec-middle-east-1-768x435.png 768w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-1024x580.png 1024w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-1536x871.png 1536w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-scaled.png 2560w" width="1536"/></div>
+<div class="hx__in">
+<div class="hx__copy">
+<span class="hx__eye">شريكك في<br/>حماية الأصول</span>
+<div class="hx__stage" aria-live="polite">
+<h1 class="hx__h" id="hxH">المعيار في الحماية</h1>
+<p class="hx__p" id="hxP">استراتيجية إدارة التآكل الجيدة تقلّل التكاليف وترفع في الوقت نفسه فعالية إجراءات الوقاية والتحكم.</p>
+<a class="link-u" id="hxGo" href="../ar/solutions/"><span>اقرأ المزيد</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
-</div>
-<div class="hero__meta" data-fade="">
-<div class="chips"><span class="chip"><b>VpCI®</b> <span data-i18n="chip.1">الطور البخاري</span></span><span class="chip"><b>MCI®</b> <span data-i18n="chip.2">الخرسانة</span></span><span class="chip"><b>EcoLine®</b> <span data-i18n="chip.3">حيوي الأساس</span></span></div>
-<a aria-label="Scroll to explore" class="scrl" href="#trust">
-<span aria-hidden="true" class="scrl__btn">
-<svg class="scrl__ring" viewbox="0 0 64 64"><circle cx="32" cy="32" r="25.5"></circle></svg>
-<svg class="scrl__arr" viewbox="0 0 24 24"><path class="scrl__stem" d="M12 4v14"></path><path d="M6.5 13.5L12 19l5.5-5.5"></path></svg>
-
-</span>
-<span class="scrl__txt"><span data-i18n="hero.scroll">مرّر للاستكشاف</span></span>
-</a>
+<div class="hx__nav">
+<button class="hx__b" data-hx="-1" type="button" aria-label="Previous"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="15"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span class="hx__c"><i id="hxI">1</i> / 4</span>
+<button class="hx__b" data-hx="1" type="button" aria-label="Next"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="15"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 </div>
 </div>
-<div class="hero__media">
-<div class="hero__frame" id="heroFrame">
-<img alt="مهندسو كورتك الشرق الأوسط يفحصون منصة بحرية" decoding="async" fetchpriority="high" height="871" id="heroImg" sizes="(max-width:900px) 160vw, 100vw" src="../wp-content/uploads/2026/08/Cortec-middle-east-1-1536x871.png" srcset="../wp-content/uploads/2026/08/Cortec-middle-east-1-768x435.png 768w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-1024x580.png 1024w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-1536x871.png 1536w, ../wp-content/uploads/2026/08/Cortec-middle-east-1-scaled.png 2560w" width="1536"/>
-<div class="glass glass--b"><span class="eyebrow" style="color:#fff"><i></i></span><span data-i18n="hero.loc">المنطقة الحرة بجبل علي، دبي</span></div>
-<div class="glass glass--a">
-<div><span class="num">1977</span><small data-i18n="hero.s1">التأسيس</small></div>
-<div><span class="num">121</span><small data-i18n="hero.s2">دولة</small></div>
-<div><span class="num">65+</span><small data-i18n="hero.s3">براءة اختراع</small></div>
+<div hidden id="hxData"><template data-hx="0" data-href="../ar/solutions/"><b>المعيار في الحماية</b><i>استراتيجية إدارة التآكل الجيدة تقلّل التكاليف وترفع في الوقت نفسه فعالية إجراءات الوقاية والتحكم.</i></template><template data-hx="1" data-href="../ar/vpci-technology/"><b>حماية VpCI&reg; بالطور البخاري</b><i>جزيئات تنتقل عبر الهواء إلى كل سطح غائر لتكوّن طبقة حماية لا يصل إليها أي طلاء.</i></template><template data-hx="2" data-href="../ar/mci-technology/"><b>تقنية MCI&reg; للخرسانة</b><i>مثبّطات تآكل مهاجرة تُطيل العمر التشغيلي للخرسانة المسلّحة في أقسى بيئات المنطقة.</i></template><template data-hx="3" data-href="../ar/solutions/#cefs"><b>الهندسة والخدمات الميدانية</b><i>فرق معتمدة تقوم بالمسح والتوصيف والتطبيق — من تخطيط الإيقاف المؤقت إلى الحفظ في الموقع عبر المنطقة.</i></template></div>
+</section>
+<!-- LANDMARKS -->
+<section class="lmk" aria-label="Landmark projects protected by Cortec">
+<div class="wrap lmk__in"><span>قاعة العلوم في نيويورك</span><span>برج خليفة</span><span>البنتاغون</span><span>جناح الاستدامة إكسبو دبي 2020</span></div>
+</section>
+<!-- WHO WE ARE -->
+<section class="whod" id="about">
+<figure class="whod__media"><img alt="Cortec Middle East engineers inspecting process equipment" decoding="async" loading="lazy" src="../wp-content/uploads/2026/08/Picture1-1024x687.jpg" width="1024" height="687"/></figure>
+<div class="wrap whod__in">
+<h2 class="h-l" data-fade="">من نحن</h2>
+<div class="whod__c" data-fade=""><p>كورتك&reg; الشرق الأوسط هي المكتب الإقليمي لشركة كورتك&reg;، الشركة الرائدة في تصنيع مثبّطات التآكل الصديقة للبيئة التي تقدّم حلولاً فعّالة لتحديات التآكل في معظم القطاعات. ومن خلال عملها في الشرق الأوسط وشمال أفريقيا، تعتمد كورتك&reg; الشرق الأوسط على خبرة فريق من المهندسين المؤهلين وعلى محفظة واسعة من الحلول المطوّرة.</p><a class="link-u" href="../ar/about-us/"><span>اقرأ المزيد</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
+</section>
+<!-- ABOUT -->
+<!-- PRESERVE TO PERFORM -->
+<section class="sec ptp" id="numbers">
+<div class="wrap">
+<div class="ptp__head">
+<h2 class="h-l" data-fade="">الحفظ لضمان الأداء</h2>
+<div class="ptp__lead" data-fade=""><p>نتحرّك قبل أن تصبح المشكلة ظاهرة.</p><a class="link-u" href="../ar/about-us/"><span>اعرف المزيد</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div>
+<ol class="ptp__list"><li data-fade=""><span class="ptp__n">121</span><span class="ptp__lab">دولة</span></li><li data-fade=""><span class="ptp__n">42</span><span class="ptp__lab">عامًا من الخبرة</span></li><li data-fade=""><span class="ptp__n">65</span><span class="ptp__lab">براءة اختراع</span></li><li data-fade=""><span class="ptp__n">8</span><span class="ptp__lab">منشآت تصنيع</span></li></ol>
 </div>
 </section>
 <!-- TRUST -->
@@ -129,33 +123,21 @@
 <span class="cert"><b>Cortec®</b><span data-i18n="cert.4">المؤسسة الأم · سانت بول، الولايات المتحدة</span></span>
 </div>
 </section>
-<!-- ABOUT -->
-<!-- PRESERVE TO PERFORM -->
-<section class="sec ptp" id="numbers">
-<div class="wrap">
-<div class="ptp__head">
-<h2 class="h-l" data-fade="">الحفظ لضمان الأداء</h2>
-<div class="ptp__lead" data-fade=""><p>نتحرّك قبل أن تصبح المشكلة ظاهرة.</p><a class="link-u" href="../ar/about-us/"><span>اعرف المزيد</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
-</div>
-<ol class="ptp__list"><li data-fade=""><span class="ptp__n">121</span><span class="ptp__lab">دولة</span></li><li data-fade=""><span class="ptp__n">42</span><span class="ptp__lab">عامًا من الخبرة</span></li><li data-fade=""><span class="ptp__n">65<sup>+</sup></span><span class="ptp__lab">براءة اختراع</span></li><li data-fade=""><span class="ptp__n">8</span><span class="ptp__lab">منشآت تصنيع</span></li></ol>
-</div>
-</section>
 <!-- WHO WE ARE -->
-<section class="sec whox" id="about">
+<section class="sec whox" id="industries">
 <div class="whox__panel">
 <div class="whox__in">
 <div class="whox__intro" data-fade="">
-<span class="idx">01 — من نحن</span>
-<h2 class="h-l">من نحن</h2>
-<p>كورتك® الشرق الأوسط هي المكتب الإقليمي لشركة كورتك® — الرائدة عالمياً في التحكم في التآكل بمسؤولية بيئية. من جبل علي، يحمي مهندسونا الأصول التي تشغّل المنطقة.</p>
-<p>لكل قطاع تحدياته الخاصة مع التآكل. نقدّم الحل المصمّم لتحدياتك.</p>
+<span class="idx">03 &mdash; القطاعات</span>
+<h2 class="h-l">القطاعات</h2>
+<p>توفّر كورتك&reg; الشرق الأوسط تقنيات مكافحة التآكل لمختلف القطاعات، وتُستخدم حلولنا الفعّالة في جميع أنواع تحديات التآكل.</p>
+<p>لكل قطاع تحدياته الخاصة مع التآكل؛ وتتخصّص كورتك&reg; في تقديم الحل المناسب لكل قطاع.</p>
 <a class="link-u" href="../ar/about-us/"><span>اقرأ المزيد</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <figure class="whox__media" id="whoxMedia"><img alt="منصة بحرية للنفط والغاز" decoding="async" fetchpriority="low" loading="lazy" src="../wp-content/uploads/2019/07/parallax-accolads2.jpg" data-i="0" class="on"/><img alt="مهندسون في موقع إنشاءات" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" data-i="1"/><img alt="خطوط نقل الطاقة عند الغسق" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" data-i="2"/><img alt="صورة مقرّبة لذخائر معدنية" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" data-i="3"/><img alt="خط تصنيع سيارات" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" data-i="4"/><img alt="سفينة شحن في البحر" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=1600&amp;q=75" data-i="5"/><img alt="طائرة ركاب قيد الصيانة" decoding="async" loading="lazy" src="../wp-content/uploads/2020/09/Aircraft-Preservation-3.jpg" data-i="6"/></figure>
 <div class="whox__side" data-fade="">
 <div class="whox__ctrl">
 <button class="whox__b" data-whox="-1" type="button" aria-label="القطاع السابق"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M6 15l6-6 6 6"></path></svg></button>
-<span class="whox__i" id="whoxI">1</span><span class="whox__sl"></span><span class="whox__t">7</span>
 <button class="whox__b" data-whox="1" type="button" aria-label="القطاع التالي"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
 <div class="whox__slide" id="whoxSlide" aria-live="polite">
@@ -218,30 +200,6 @@
 </div>
 <div class="more-row" data-fade=""><a class="btn btn--line" href="../ar/products/#library"><span class="t"><span data-i18n="tech.all">تصفح جميع المنتجات ونشرات البيانات</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
 </div>
-</section>
-<!-- INDUSTRIES (carousel) -->
-<section class="sec ind" id="industries">
-<div class="wrap">
-<div class="sec-head">
-<div><span class="idx">04 — <span data-i18n="nav.industries">القطاعات</span></span><h2 class="h-l" data-i18n="ind.h" data-split="">مصممة لأقسى <b>البيئات</b> في المنطقة.</h2></div>
-<p class="lead" data-fade="" data-i18n="ind.p">الحرارة والرطوبة والملوحة والرمال. نصمم حماية للظروف التي تواجهها أصول الخليج كل يوم.</p>
-</div>
-<div class="ind__ctrl">
-<div class="ind__prog"><i id="indProg"></i></div>
-<span class="ind__hint" data-i18n="ind.drag">اسحب أو استخدم الأسهم</span>
-<div class="arrows"><button aria-label="السابق" class="icb" id="indPrev"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><button aria-label="التالي" class="icb" id="indNext"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
-</div>
-</div>
-<div class="ind__track" id="indTrack">
-<article class="icard" data-ind="1" role="button" tabindex="0"><img alt="منصة بحرية للنفط والغاز" decoding="async" draggable="false" loading="lazy" src="../wp-content/uploads/2019/07/parallax-accolads2.jpg"/><span class="n">01</span><h3 data-i18n="i1.t">النفط والغاز</h3><p data-i18n="i1.p">حفظ الحفارات وخطوط الأنابيب وخزانات التخزين ومعدات المعالجة — من المنبع إلى المصب.</p><ul><li data-i18n="i1.a">حفظ الحفارات</li><li data-i18n="i1.b">قيعان الخزانات</li><li data-i18n="i1.c">الاختبار الهيدروستاتيكي</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="2" role="button" tabindex="0"><img alt="مهندسون في موقع إنشاءات" decoding="async" draggable="false" loading="lazy" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"/><span class="n">02</span><h3 data-i18n="i2.t">البناء والبنية التحتية</h3><p data-i18n="i2.p">حماية MCI® للخرسانة المسلحة في الأبراج والجسور والأنفاق والمنشآت الساحلية.</p><ul><li data-i18n="i2.a">مضافات الخرسانة</li><li data-i18n="i2.b">الإصلاح</li><li data-i18n="i2.c">الخرسانة الساحلية</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="3" role="button" tabindex="0"><img alt="خطوط نقل الطاقة عند الغسق" decoding="async" draggable="false" loading="lazy" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"/><span class="n">03</span><h3 data-i18n="i3.t">الطاقة والمياه</h3><p data-i18n="i3.p">محطات الطاقة وتحلية المياه في البيئات الساحلية القاسية — محمية أثناء التشغيل والتوقف.</p><ul><li data-i18n="i3.a">التوربينات</li><li data-i18n="i3.b">تحلية المياه</li><li data-i18n="i3.c">الدوائر المغلقة</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="4" role="button" tabindex="0"><img alt="صورة مقرّبة لذخائر معدنية" decoding="async" draggable="false" loading="lazy" src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"/><span class="n">04</span><h3 data-i18n="i4.t">العسكرية والدفاع</h3><p data-i18n="i4.p">جاهزية طويلة الأمد للمركبات وأنظمة الأسلحة وقطع الغيار — بتكلفة صيانة أقل.</p><ul><li data-i18n="i4.a">تخزين المركبات</li><li data-i18n="i4.b">قطع الغيار</li><li data-i18n="i4.c">الجاهزية</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="5" role="button" tabindex="0"><img alt="خط تصنيع سيارات" decoding="async" draggable="false" loading="lazy" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"/><span class="n">05</span><h3 data-i18n="i5.t">التصنيع والصناعة</h3><p data-i18n="i5.p">حماية أثناء التصنيع والتصدير للقطع المعدنية والآلات والمنتجات النهائية.</p><ul><li data-i18n="i5.a">التغليف</li><li data-i18n="i5.b">تشغيل المعادن</li><li data-i18n="i5.c">التصدير</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="6" role="button" tabindex="0"><img alt="سفينة شحن في البحر" decoding="async" draggable="false" loading="lazy" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=1600&amp;q=75"/><span class="n">06</span><h3 data-i18n="i6.t">البحرية والمنشآت البحرية</h3><p data-i18n="i6.p">السفن والأرصفة والمنشآت البحرية محمية في أكثر البيئات تسبباً للتآكل على وجه الأرض.</p><ul><li data-i18n="i6.a">الهياكل والخزانات</li><li data-i18n="i6.b">الأرصفة</li><li data-i18n="i6.c">المنشآت البحرية</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-<article class="icard" data-ind="7" role="button" tabindex="0"><img alt="طائرة ركاب قيد الصيانة" decoding="async" draggable="false" loading="lazy" src="../wp-content/uploads/2020/09/Aircraft-Preservation-3.jpg"/><span class="n">07</span><h3 data-i18n="i7.t">الطيران</h3><p data-i18n="i7.p">طلاءات Nano VpCI® وحلول حفظ تحمي الطائرات من التشقق الناتج عن الإجهاد وهشاشة الهيدروجين.</p><ul><li data-i18n="i7.a">تخزين الطائرات</li><li data-i18n="i7.b">الطلاءات</li><li data-i18n="i7.c">الصيانة والإصلاح</li></ul><span class="icard__go"><span data-i18n="ic.more">استكشف</span> <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></article>
-</div>
-<div class="wrap"><div class="more-row" data-fade=""><a class="btn btn--line" href="../ar/industries/"><span class="t"><span data-i18n="more.ind">استكشف جميع القطاعات</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div></div>
 </section>
 <!-- PROJECTS -->
 <section class="sec proj" id="projects">
