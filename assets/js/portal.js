@@ -59,6 +59,7 @@ var EN = {
   lead: 'The secure workspace for approved Cortec® Middle East partners. Learn, specify, deliver and grow with VpCI®, MCI® and CorroLogic® technologies — backed by Cortec technical experts.',
   feats: ['Knowledge Hub', 'Partner Academy', 'Opportunity Centre', 'Technical Support', 'Marketing Centre'],
   access: 'Access is by Cortec invitation only.',
+  inviteOnly: 'Invitation-only access',
   signin: 'Partner sign in',
   signinP: 'Use the account from your invitation email.',
   email: 'Business email', pass: 'Password',
@@ -251,6 +252,7 @@ var AR = {
   lead: 'مساحة العمل الآمنة لشركاء Cortec® الشرق الأوسط المعتمدين. تعلّم وحدّد المواصفات ونفّذ ونمِّ أعمالك مع تقنيات VpCI® وMCI® وCorroLogic® بدعم من خبراء Cortec الفنيين.',
   feats: ['مركز المعرفة', 'أكاديمية الشركاء', 'مركز الفرص', 'الدعم الفني', 'مركز التسويق'],
   access: 'الدخول بدعوة من Cortec فقط.',
+  inviteOnly: 'الدخول بدعوة فقط',
   signin: 'تسجيل دخول الشركاء',
   signinP: 'استخدم الحساب الوارد في رسالة الدعوة.',
   email: 'بريد العمل', pass: 'كلمة المرور',
@@ -548,27 +550,37 @@ function toast(msg) {
 /* ================================================================ VIEWS */
 
 function authHTML() {
+  var other = LANG === 'en' ? ROOT + 'ar/portal/' : ROOT + 'portal/';
   return '' +
-  '<div class="px-proto">' + esc(T.proto) + '</div>' +
   '<section class="px-auth">' +
-    '<div class="px-auth__top"><div class="px-wrap">' +
-      '<nav class="crumbs" aria-label="Breadcrumb"><a href="' + LROOT + '">' +
-        (LANG === 'ar' ? 'الرئيسية' : 'Home') + '</a><span>/</span><b>' + esc(T.crumb) + '</b></nav>' +
-      '<h1 class="h-l">' + esc(T.h1a) + '<b class="g">' + esc(T.h1b) + '</b></h1>' +
-      '<p class="lead" style="color:rgba(255,255,255,.74);margin-top:18px">' + esc(T.lead) + '</p>' +
-    '</div></div>' +
-    '<div class="px-auth__body"><div class="px-wrap"><div class="px-auth__g">' +
-      '<div>' +
-        '<span class="eyebrow">' + esc(T.access) + '</span>' +
-        '<div class="px-feat">' + T.feats.map(function (f) {
-          return '<span>' + esc(f) + '</span>';
-        }).join('') + '</div>' +
-        '<div class="px-note">' + esc(T.noteA) + ' <a href="#" data-modal="apply">' + esc(T.noteB) + '</a><br>' +
-          esc(T.noteC) + '</div>' +
+    '<div class="px-proto">' + esc(T.proto) + '</div>' +
+    '<div class="px-auth__g">' +
+
+      '<div class="px-auth__l">' +
+        '<a class="px-logo" href="' + LROOT + '" aria-label="Cortec Middle East">' +
+          '<svg viewBox="0 0 186.24 38.65" role="img" aria-label="Cortec Middle East">' +
+          '<use href="' + ROOT + 'assets/img/sprite.svg#lg"></use></svg></a>' +
+        '<div>' +
+          '<h1>' + esc(T.h1a) + '<b>' + esc(T.h1b) + '</b></h1>' +
+          '<p>' + esc(T.lead) + '</p>' +
+          '<div class="px-feat">' + T.feats.map(function (f) {
+            return '<span>' + esc(f) + '</span>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="px-auth__foot">' +
+          '<span><span class="ltr">partners.cortec-me.com</span> · ' + esc(T.inviteOnly) + '</span>' +
+          '<span class="px-auth__links">' +
+            '<a class="px-back" href="' + LROOT + '">' + esc(T.backSite) + ico('arr', 14) + '</a>' +
+            '<a href="' + other + '" hreflang="' + (LANG === 'en' ? 'ar' : 'en') + '" ' +
+              'lang="' + (LANG === 'en' ? 'ar' : 'en') + '">' +
+              (LANG === 'en' ? 'العربية' : 'English') + '</a>' +
+          '</span>' +
+        '</div>' +
       '</div>' +
-      '<div class="px-card px-signin">' +
-        '<h3 style="font-size:1.15rem;font-weight:400;display:block;margin-bottom:4px">' + esc(T.signin) + '</h3>' +
-        '<p style="color:var(--muted);font-size:.84rem;line-height:1.6">' + esc(T.signinP) + '</p>' +
+
+      '<div class="px-auth__r"><div class="px-signin">' +
+        '<h2>' + esc(T.signin) + '</h2>' +
+        '<p>' + esc(T.signinP) + '</p>' +
         '<label class="fieldlab" for="pxEmail">' + esc(T.email) + '</label>' +
         '<input id="pxEmail" type="email" autocomplete="username" value="ahmed@gulfintegrity.ae">' +
         '<label class="fieldlab" for="pxPass">' + esc(T.pass) + '</label>' +
@@ -585,8 +597,11 @@ function authHTML() {
           '<input id="pxCode" class="px-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7">' +
           '<button type="button" class="px-b w" id="pxGo" style="margin-top:14px">' + esc(T.verify) + '</button>' +
         '</div>' +
-      '</div>' +
-    '</div></div></div>' +
+        '<div class="px-note">' + esc(T.noteA) + ' <a href="#" data-modal="apply">' + esc(T.noteB) + '</a>' +
+          '<em>' + esc(T.noteC) + '</em></div>' +
+      '</div></div>' +
+
+    '</div>' +
   '</section>';
 }
 
@@ -1117,6 +1132,7 @@ function signIn() {
   S.page = S.role === 'ADMIN' ? 'admin' : 'home';
   mount.innerHTML = appHTML();
   mount.classList.add('on');
+  doc.body.classList.remove('px-auth-on');
   doc.body.classList.add('px-on');
   go(S.page);
   toast(T.tSignin);
@@ -1124,6 +1140,7 @@ function signIn() {
 function signOut() {
   mount.classList.remove('on');
   doc.body.classList.remove('px-on');
+  doc.body.classList.add('px-auth-on');
   mount.innerHTML = authHTML();
   bindAuth();
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -1256,6 +1273,7 @@ doc.addEventListener('click', function (e) {
 });
 
 /* ----------------------------------------------------------------- boot */
+doc.body.classList.add('px-auth-on');
 mount.innerHTML = authHTML();
 bindAuth();
 

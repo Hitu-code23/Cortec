@@ -357,21 +357,73 @@ body.px-on #px{padding-top:70px}
 #px .px-x:hover{background:var(--paper);color:var(--ink)}
 
 /* ---------------------------------------------------------------- auth */
-#px .px-auth{background:var(--paper)}
-#px .px-auth__top{background:var(--char-3);color:#fff;padding:clamp(120px,15vh,160px) 0 clamp(40px,6vw,70px)}
-#px .px-auth__body{padding:clamp(44px,6vw,80px) 0 clamp(70px,9vw,120px)}
-#px .px-auth__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(30px,5vw,70px);align-items:start}
-#px .px-feat{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-#px .px-feat span{
-  padding:8px 15px;border-radius:999px;background:#fff;
-  border:1px solid var(--px-line);font-size:.78rem;font-weight:500;color:var(--muted);
+/* The sign-in screen is a full-bleed split: brand panel left, form right.
+   The site header and footer step aside for it. */
+body.px-auth-on .hdr,
+body.px-auth-on .ftr,
+body.px-auth-on .mbar,
+body.px-auth-on .toTop{display:none}
+body.px-auth-on #px{padding-top:0}
+body.px-auth-on{background:var(--char-3)}
+
+#px .px-auth{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
+#px .px-auth__g{flex:1;display:grid;grid-template-columns:1.06fr 1fr}
+#px .px-auth__g > *{min-width:0}
+
+/* left: brand panel */
+#px .px-auth__l{
+  position:relative;overflow:hidden;
+  background:var(--char-3);color:#fff;
+  padding:clamp(34px,4.4vw,68px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,56px);
 }
+#px .px-auth__l::before{
+  content:"";position:absolute;inset-inline-end:-20%;top:-14%;
+  width:min(660px,86%);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(3,181,102,.46),rgba(2,157,88,.13) 52%,transparent 71%);
+}
+#px .px-auth__l > *{position:relative;z-index:1}
+#px .px-logo{display:block;width:clamp(150px,13vw,186px)}
+#px .px-logo svg{display:block;width:100%;height:auto}
+#px .px-auth__l h1{
+  font-family:var(--fh);font-weight:300;letter-spacing:-.012em;line-height:1.04;
+  font-size:clamp(2.2rem,4.3vw,4.1rem);
+}
+#px .px-auth__l h1 b{font-weight:300;color:var(--green-2)}
+#px .px-auth__l p{
+  margin-top:clamp(16px,1.6vw,22px);max-width:46ch;
+  color:rgba(255,255,255,.74);font-size:clamp(.87rem,.95vw,1rem);line-height:1.75;
+}
+#px .px-feat{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(22px,2.6vw,32px)}
+#px .px-feat span{
+  padding:9px 16px;border-radius:999px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+  font-size:.78rem;font-weight:500;color:rgba(255,255,255,.88);
+}
+#px .px-auth__foot{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:.75rem;color:rgba(255,255,255,.5);
+}
+#px .px-auth__foot a{color:rgba(255,255,255,.8);transition:color .3s}
+#px .px-auth__foot a:hover{color:var(--green-2)}
+#px .px-auth__links{display:flex;align-items:center;gap:20px}
+#px .px-back{display:inline-flex;align-items:center;gap:8px}
+[dir=rtl] #px .px-back svg{transform:scaleX(-1)}
+
+/* right: the form */
+#px .px-auth__r{
+  display:grid;place-items:center;
+  padding:clamp(40px,5vw,72px) clamp(24px,4vw,60px);
+}
+#px .px-signin{width:min(420px,100%)}
+#px .px-signin h2{font-family:var(--fh);font-weight:400;line-height:1.15;font-size:clamp(1.5rem,2.1vw,1.9rem)}
+#px .px-signin > p{color:var(--muted);font-size:.86rem;line-height:1.6;margin-top:8px}
 #px .px-note{
   margin-top:22px;padding:15px 17px;border-radius:var(--px-r-sm);
-  background:var(--green-soft);font-size:.79rem;line-height:1.6;color:var(--ink);
+  background:var(--green-soft);font-size:.79rem;line-height:1.65;color:var(--ink);
 }
-#px .px-note a{color:var(--green-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#px .px-card.px-signin{padding:clamp(26px,3vw,34px)}
+#px .px-note a{color:#025c34;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#px .px-note em{display:block;font-style:normal;color:var(--muted);margin-top:5px}
 #px .px-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}
 #px .px-role{
   padding:11px 6px;border-radius:12px;background:#fff;
@@ -380,10 +432,23 @@ body.px-on #px{padding-top:70px}
   transition:background .3s,color .3s,box-shadow .3s;
 }
 #px .px-role:hover{color:var(--ink)}
-#px .px-role.on{background:var(--green-soft);color:var(--green-d);box-shadow:inset 0 0 0 1px var(--green)}
+#px .px-role.on{background:var(--green-soft);color:#025c34;box-shadow:inset 0 0 0 1px var(--green)}
 #px .px-code{letter-spacing:.42em;text-align:center;font-family:var(--fn);font-size:1.1rem}
 #px .px-mfa{display:none}
 #px .px-mfa.on{display:block;animation:pxin .35s var(--ease) both}
+
+@media(max-width:900px){
+  #px .px-auth__g{grid-template-columns:minmax(0,1fr)}
+  #px .px-auth__l{gap:26px;padding:clamp(28px,6vw,44px)}
+  #px .px-auth__l::before{width:420px;inset-inline-end:-34%;top:-14%}
+  #px .px-auth__foot{font-size:.72rem}
+  #px .px-auth__r{padding:clamp(34px,8vw,48px) var(--pad) clamp(54px,11vw,74px)}
+  #px .px-signin{width:100%;max-width:460px;margin:0 auto}
+}
+@media(max-width:480px){
+  #px .px-roles{grid-template-columns:minmax(0,1fr)}
+  #px .px-auth__links{width:100%;justify-content:space-between}
+}
 
 /* -------------------------------------------------------------- banner */
 #px .px-proto{
