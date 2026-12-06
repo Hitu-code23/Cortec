@@ -497,10 +497,81 @@ function applyConsent(v){
   if(v==='1')loadGTM();
 }
 const ck=$('#cookie');
+const CKS=lang==='ar'?{
+  set:'الإعدادات',title:'إعدادات ملفات تعريف الارتباط',
+  intro:'اختر ملفات تعريف الارتباط التي يمكننا استخدامها. يمكنك تغيير اختيارك في أي وقت من أسفل الصفحة.',
+  nec:'ضرورية',necP:'لتشغيل الموقع: اللغة والأمان وتذكّر اختيارك هذا.',on:'مفعّلة دائماً',
+  ana:'التحليلات',anaP:'إحصاءات مجهولة الهوية من Google Analytics توضّح لنا الصفحات الأكثر فائدة للزوار. متوقفة ما لم تسمح بها.',
+  rej:'رفض الكل',save:'حفظ الاختيارات',acc:'قبول الكل',close:'إغلاق'
+}:{
+  set:'Settings',title:'Cookie settings',
+  intro:'Choose which cookies we can use. You can change this any time from the footer.',
+  nec:'Strictly necessary',necP:'Keep the site working: language, security and remembering this choice.',on:'Always on',
+  ana:'Analytics',anaP:'Anonymous Google Analytics statistics that show us which pages help visitors. Off unless you allow it.',
+  rej:'Reject all',save:'Save choices',acc:'Accept all',close:'Close'
+};
+function ckDecide(v){store.set('cx-cookie',v);applyConsent(v);if(ck)ck.classList.remove('show')}
+let ckm=null,ckmFrom=null;
+function ckmBuild(){
+  ckm=document.createElement('div');ckm.className='ckm';ckm.hidden=true;
+  ckm.innerHTML='<div class="ckm__bg" data-ckm-x></div>'+
+   '<div class="ckm__card" role="dialog" aria-modal="true" aria-labelledby="ckmT" tabindex="-1">'+
+    '<button type="button" class="ckm__x" data-ckm-x aria-label="'+CKS.close+'"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+    '<h2 id="ckmT">'+CKS.title+'</h2><p class="ckm__in">'+CKS.intro+'</p>'+
+    '<div class="ckm__row"><div><b>'+CKS.nec+'</b><p>'+CKS.necP+'</p></div><span class="ckm__on">'+CKS.on+'</span></div>'+
+    '<div class="ckm__row"><div><b id="ckmAl">'+CKS.ana+'</b><p id="ckmAd">'+CKS.anaP+'</p></div>'+
+     '<button type="button" class="ckm__sw" id="ckmA" role="switch" aria-checked="false" aria-labelledby="ckmAl" aria-describedby="ckmAd"><i></i></button></div>'+
+    '<div class="ckm__btns"><button type="button" class="n" data-ckm="0">'+CKS.rej+'</button><button type="button" class="n" data-ckm="save">'+CKS.save+'</button><button type="button" class="y" data-ckm="1">'+CKS.acc+'</button></div>'+
+   '</div>';
+  document.body.appendChild(ckm);
+  const sw=$('#ckmA',ckm);
+  sw.addEventListener('click',()=>sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')==='true'?'false':'true'));
+  ckm.addEventListener('click',e=>{
+    if(e.target.closest('[data-ckm-x]')){ckmClose();return}
+    const b=e.target.closest('[data-ckm]');if(!b)return;
+    const a=b.dataset.ckm;
+    ckDecide(a==='save'?(sw.getAttribute('aria-checked')==='true'?'1':'0'):a);ckmClose();
+  });
+  ckm.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();ckmClose();return}
+    if(e.key!=='Tab')return;
+    const f=$$('button',ckm),first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('.ckm__card',ckm))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+}
+function ckmOpen(from){
+  if(!ckm)ckmBuild();
+  ckmFrom=from||document.activeElement;
+  $('#ckmA',ckm).setAttribute('aria-checked',store.get('cx-cookie')==='1'?'true':'false');
+  if(ck)ck.classList.remove('show');
+  ckm.hidden=false;requestAnimationFrame(()=>ckm.classList.add('on'));
+  html.classList.add('ckm-open');if(typeof lenis!=='undefined'&&lenis)lenis.stop();
+  $('.ckm__card',ckm).focus();
+}
+function ckmClose(){
+  if(!ckm||ckm.hidden)return;
+  ckm.classList.remove('on');html.classList.remove('ckm-open');
+  if(typeof lenis!=='undefined'&&lenis)lenis.start();
+  setTimeout(()=>{ckm.hidden=true},300);
+  // closed without choosing: the banner comes back, so a first-time visitor still has to decide
+  if(!store.get('cx-cookie')&&ck)ck.classList.add('show');
+  if(ckmFrom&&ckmFrom.focus){try{ckmFrom.focus()}catch(e){}}
+}
 const saved=store.get('cx-cookie');
-if(saved)applyConsent(saved);else if(ck)setTimeout(()=>ck.classList.add('show'),2600);
-if(ck)ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;store.set('cx-cookie',b.dataset.ck);applyConsent(b.dataset.ck);ck.classList.remove('show')});
-$$('[data-cookie-settings]').forEach(b=>b.addEventListener('click',()=>{if(ck)ck.classList.add('show')}));
+if(saved)applyConsent(saved);else if(ck)setTimeout(()=>ck.classList.add('show'),1200);
+if(ck){
+  const row=$('.row',ck);
+  if(row&&!$('[data-ck-set]',row)){
+    const sb=document.createElement('button');sb.type='button';sb.className='s';sb.setAttribute('data-ck-set','');sb.textContent=CKS.set;
+    row.insertBefore(sb,row.firstChild);
+  }
+  ck.addEventListener('click',e=>{
+    const st=e.target.closest('[data-ck-set]');if(st){ckmOpen(st);return}
+    const b=e.target.closest('[data-ck]');if(!b)return;ckDecide(b.dataset.ck);
+  });
+}
+$$('[data-cookie-settings]').forEach(b=>b.addEventListener('click',()=>ckmOpen(b)));
 
 /* ---------- statement word reveal (home) ---------- */
 const stmt=$('#statement');
