@@ -182,7 +182,7 @@
 
 /* the home hero is light, so the bar needs its own surface to sit on */
 /* home header: same charcoal bar as every other page (the hero below it is light) */
-body:has(.hx) .hdr::before{opacity:1;background:var(--char-3)}
+body:has(.hx) .hdr::before,body:has(.phero) .hdr::before{opacity:1;background:var(--char-3)}
 
 /* numbers count up when they come into view */
 .ptp__n{font-variant-numeric:tabular-nums}
