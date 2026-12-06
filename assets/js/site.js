@@ -810,3 +810,32 @@ initialAnchor();
 addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash)setTimeout(initialAnchor,100)});
 })();
 
+/* ---------- stat band: count up once, when scrolled into view ---------- */
+(function () {
+  var ns = [].slice.call(document.querySelectorAll('.ptp__n'));
+  if (!ns.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+  ns.forEach(function (el) { el.setAttribute('data-to', el.textContent.trim()); });
+
+  function run(el) {
+    if (el.getAttribute('data-done')) return;
+    el.setAttribute('data-done', '1');
+    var txt = el.getAttribute('data-to'), to = parseInt(txt, 10);
+    if (isNaN(to)) return;
+    var t0 = 0, dur = 1400;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)) { ns.forEach(run); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: .25 });
+  ns.forEach(function (el) { io.observe(el); });
+})();
