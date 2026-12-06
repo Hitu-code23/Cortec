@@ -181,23 +181,8 @@
 .whod .rm{color:var(--green-2)}
 
 /* the home hero is light, so the bar needs its own surface to sit on */
-body:has(.hx) .hdr{color:var(--char);--lg-sub:var(--char)}
-body:has(.hx) .hdr::before{opacity:1;background:#fff;border-bottom:1px solid var(--line);
-  backdrop-filter:none;-webkit-backdrop-filter:none}
-body:has(.hx) .nv__a:hover,body:has(.hx) .nv.open>.nv__a,
-body:has(.hx) .nv:has(:focus-visible)>.nv__a{background:rgba(43,43,43,.07)}
-body:has(.hx) .hdr .icb,body:has(.hx) .hdr .lang,body:has(.hx) .hs{box-shadow:inset 0 0 0 1px rgba(43,43,43,.18)}
-body:has(.hx) .hdr .icb:hover,body:has(.hx) .hdr .lang:hover{background:rgba(43,43,43,.06)}
-body:has(.hx) .hs input{color:var(--char)}
-body:has(.hx) .hs input::placeholder{color:rgba(43,43,43,.6)}
-body:has(.hx) .hs:focus-within{background:rgba(43,43,43,.03);box-shadow:inset 0 0 0 1px rgba(43,43,43,.4)}
-body:has(.hx) .hs kbd{background:rgba(43,43,43,.07);color:rgba(43,43,43,.6)}
-body:has(.hx) .burger i{background:var(--char)}
-body:has(.hx) .hdr :focus-visible{outline-color:var(--green-a)}
-/* the full-screen menu is dark, so the bar follows it while open */
-html.menu-open body:has(.hx) .hdr{color:#fff;--lg-sub:#fff}
-html.menu-open body:has(.hx) .hdr::before{opacity:0}
-html.menu-open body:has(.hx) .burger i{background:#fff}
+/* home header: same charcoal bar as every other page (the hero below it is light) */
+body:has(.hx) .hdr::before{opacity:1;background:var(--char-3)}
 
 /* numbers count up when they come into view */
 .ptp__n{font-variant-numeric:tabular-nums}
