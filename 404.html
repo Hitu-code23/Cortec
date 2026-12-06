@@ -64,6 +64,28 @@
 <main id="top" tabindex="-1">
 <section class="nf"><div><b>404</b><h1 class="h-l">This page has moved.</h1><p>The page you're looking for may have moved during our website update. Try search, or start from one of these pages.</p><div class="hero__ctas"><a class="btn" href="./"><span class="t"><span>Back to home</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><a class="btn btn--line" href="products/"><span class="t"><span>Products</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><a class="btn btn--line" href="contact/"><span class="t"><span>Contact us</span></span><span class="ic"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div></div></section>
 </main>
+<script>/* GitHub Pages and most hosts can only serve one 404 document. When the
+   failed URL sits under /ar/, present this page in Arabic rather than
+   redirecting, so the 404 status and the original URL are preserved. */
+(function(){
+  if(!/\/ar\//.test(location.pathname))return;
+  var d=document,h=d.documentElement,nf=d.querySelector('.nf');
+  h.lang='ar';h.dir='rtl';
+  d.title='\u062a\u0645 \u0646\u0642\u0644 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629 | \u0643\u0648\u0631\u062a\u0643\u00ae \u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u0623\u0648\u0633\u0637';
+  if(!nf)return;
+  var H=nf.querySelector('h1'),P=nf.querySelector('p');
+  if(H)H.textContent='\u062a\u0645 \u0646\u0642\u0644 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629.';
+  if(P)P.textContent='\u0631\u0628\u0645\u0627 \u0646\u064f\u0642\u0644\u062a \u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u064a \u062a\u0628\u062d\u062b \u0639\u0646\u0647\u0627 \u0623\u062b\u0646\u0627\u0621 \u062a\u062d\u062f\u064a\u062b \u0645\u0648\u0642\u0639\u0646\u0627. \u062c\u0631\u0651\u0628 \u0627\u0644\u0628\u062d\u062b\u060c \u0623\u0648 \u0627\u0628\u062f\u0623 \u0645\u0646 \u0625\u062d\u062f\u0649 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0627\u062a.';
+  var labels=['\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629','\u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a','\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627'],
+      hrefs=['ar/','ar/products/','ar/contact/'],
+      a=nf.querySelectorAll('.hero__ctas a');
+  for(var i=0;i<a.length;i++){
+    var sp=a[i].querySelector('.t span')||a[i].querySelector('span');
+    if(sp&&labels[i])sp.textContent=labels[i];
+    if(hrefs[i])a[i].setAttribute('href',hrefs[i]);
+  }
+})();</script>
+
 <footer class="ftr" id="ftr">
 <div class="wrap">
 <div class="ftr__top">

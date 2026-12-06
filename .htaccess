@@ -1,5 +1,9 @@
 # Apache — Cortec Middle East
 Options -Indexes
+# Arabic visitors get the Arabic 404 (Apache 2.4+)
+<If "%{REQUEST_URI} =~ m#^/ar/#">
+  ErrorDocument 404 /ar/404.html
+</If>
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
