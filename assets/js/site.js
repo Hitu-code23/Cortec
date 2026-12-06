@@ -809,3 +809,53 @@ if(marq&&!mob)ScrollTrigger.create({onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s
 initialAnchor();
 addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash)setTimeout(initialAnchor,100)});
 })();
+
+/* ---------- Who We Are: vertical industry slider ---------- */
+(function(){
+  var box=document.getElementById('whoxData'),
+      media=document.getElementById('whoxMedia'),
+      slide=document.getElementById('whoxSlide'),
+      idxEl=document.getElementById('whoxI'),
+      go=document.getElementById('whoxGo');
+  if(!box||!media||!slide) return;
+  var data=[].slice.call(box.querySelectorAll('template')).map(function(t){
+        return {t:t.content.querySelector('b'), p:t.content.querySelector('i'), href:t.dataset.href};
+      }),
+      imgs=[].slice.call(media.querySelectorAll('img')),
+      h3=slide.querySelector('h3'), para=slide.querySelector('p'),
+      cur=0, busy=false;
+  if(!data.length) return;
+
+  function show(n){
+    n=(n+data.length)%data.length;
+    if(n===cur||busy) return;
+    busy=true; cur=n;
+    var d=data[n];
+    slide.classList.add('sw');
+    imgs.forEach(function(im,i){ im.classList.toggle('on', i===n); });
+    setTimeout(function(){
+      if(d.t){ h3.textContent=d.t.textContent;
+               if(d.t.dataset.i18n) h3.setAttribute('data-i18n',d.t.dataset.i18n); }
+      if(d.p){ para.textContent=d.p.textContent;
+               if(d.p.dataset.i18n) para.setAttribute('data-i18n',d.p.dataset.i18n); }
+      if(go&&d.href) go.setAttribute('href',d.href);
+      if(idxEl) idxEl.textContent=n+1;
+      slide.classList.remove('sw');
+      busy=false;
+    },350);
+  }
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-whox]');
+    if(!b) return;
+    e.preventDefault();
+    show(cur + (+b.getAttribute('data-whox')));
+  });
+
+  /* keyboard: up/down when the control has focus */
+  var ctrl=document.querySelector('.whox__ctrl');
+  if(ctrl) ctrl.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'){e.preventDefault();show(cur-1)}
+    if(e.key==='ArrowDown'){e.preventDefault();show(cur+1)}
+  });
+})();
