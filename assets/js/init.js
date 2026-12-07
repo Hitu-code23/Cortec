@@ -1,0 +1,1 @@
+(function(d){var h=d.documentElement;h.classList.add('js-anim');try{if(sessionStorage.getItem('cx-tr')==='1'){h.classList.add('tr-in');sessionStorage.removeItem('cx-tr')}}catch(e){}var host=location.hostname.replace(/^www\./,'');if(host!=='cortec-me.com'){var m=d.createElement('meta');m.name='robots';m.content='noindex,nofollow';d.head.appendChild(m)}})(document);
