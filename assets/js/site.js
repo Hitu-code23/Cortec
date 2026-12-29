@@ -279,13 +279,19 @@ tabFilter('#aTabs','#aGrid .art','a',pager('aGrid'));
 /* ---------- home: projects grid + case modal ---------- */
 const escA=a=>a?String(a[lang]||a.en).replace(/&/g,'&amp;').replace(/"/g,'&quot;'):'';
 const pjgrid=$('#pjgrid');let pjCat='all';
+const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function renderProjects(){
   $('#pjTabs').innerHTML=PJCATS.map(c=>`<button type="button" class="fbtn${c.id===pjCat?' on':''}" data-pj="${c.id}">${c[lang]}</button>`).join('');
-  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${(p.t[lang]||p.t.en).replace(/"/g,'&quot;')}"><img src="${p.img}" alt="${escA(p.alt)}" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</span><span>${(p.loc[lang]||p.loc.en)}</span></div><h3>${(p.t[lang]||p.t.en)}</h3></article>`).join('');
+  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${escA(p.t)}. ${ui('key')}: ${escA(p.r)}"><img src="${p.img}" alt="${escA(p.alt)}" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</span><span>${(p.loc[lang]||p.loc.en)}</span></div><h3>${(p.t[lang]||p.t.en)}</h3><p class="pj__r">${CHK}<span>${p.r[lang]||p.r.en}</span></p></article>`).join('');
 }
 function openCase(i){
   const p=PROJECTS[i];
-  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt="${escA(p.alt)}"></div><div class="cs__b"><span class="eyebrow"><i></i>${ui('cs')} · ${(p.loc[lang]||p.loc.en)}</span><h3>${(p.t[lang]||p.t.en)}</h3><p class="lead" style="margin-bottom:22px">${p.d[lang]}</p><div class="cs__cols"><div><h4>${ui('ind')}</h4><p>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</p></div><div><h4>${lang==='ar'?'الموقع':'Location'}</h4><p>${(p.loc[lang]||p.loc.en)}</p></div><div><h4>${lang==='ar'?'المنتج':'Product'}</h4><p class="ltr">${p.p}</p></div></div><div class="cs__foot"><a class="btn btn--line" href="${R+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a><a class="btn" href="${contactUrl('consult')}" data-consult><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+  const T=k=>p[k][lang]||p[k].en,cat=PJCATS.find(c=>c.id===p.c);
+  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt="${escA(p.alt)}"></div><div class="cs__b"><span class="eyebrow"><i></i>${cat[lang]||cat.en} · ${T('loc')}</span><h3 id="csT">${T('t')}</h3><p class="lead cs__d">${T('d')}</p>
+  <div class="cs__key"><small>${ui('key')}</small><b>${T('r')}</b><p>${T('re')}</p></div>
+  <div class="cs__cols"><div><h4>${ui('ch')}</h4><p>${T('ch')}</p></div><div><h4>${ui('so')}</h4><p>${T('so')}</p></div><div><h4>${ui('sProduct')}</h4><p><bdi>${p.p}</bdi></p></div></div>
+  <div class="cs__foot"><a class="btn" href="${contactUrl('consult',{msg:ui('simMsg')(T('t'))})}" data-consult data-msg="${escA({en:ui('simMsg')(T('t'))})}"><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+  $('#csModal').setAttribute('aria-labelledby','csT');$('#csModal .ovl__box').scrollTop=0;
   openOvl('#csModal');
 }
 if(pjgrid){
@@ -606,7 +612,18 @@ $$('.snd').forEach(b=>b.addEventListener('click',e=>{
 }));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tvids.forEach(v=>v.pause())});
 
-/* ---------- pause / play for the moving logo and project strips ---------- */
+/* ---------- client logos: still groups, moved only by the visitor ---------- */
+$$('[data-lg]').forEach(box=>{
+  const tr=$('.lg__t',box),pv=$('[data-lg-p]',box),nx=$('[data-lg-n]',box),st=$('.lg__s',box);if(!tr||!pv||!nx)return;
+  const pages=()=>Math.max(1,Math.ceil((tr.scrollWidth-8)/tr.clientWidth));
+  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth,x=Math.abs(tr.scrollLeft),n=pages(),i=x>=max-4?n:Math.min(n,Math.round(x/tr.clientWidth)+1);
+    pv.disabled=x<4;nx.disabled=x>max-4;st.textContent=i+' / '+n;st.setAttribute('aria-label',st.dataset.l.replace('%1',i).replace('%2',n))};
+  const go=d=>tr.scrollBy({left:d*tr.clientWidth*(html.dir==='rtl'?-1:1),behavior:reduce?'auto':'smooth'});
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();
+});
+
+/* ---------- pause / play for the moving project strip ---------- */
 $$('[data-mv]').forEach(b=>{
   const box=b.closest('[data-mvbox]'),txt=$('.mvb__t',b);if(!box)return;
   b.addEventListener('click',()=>{

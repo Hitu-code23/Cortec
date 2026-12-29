@@ -357,9 +357,137 @@ html:not(.js-ok) .marq__t,html:not(.js-ok) .lmk__t{animation:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .marq__t,.lmk__t{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center}
   .marq,.lmk__v{-webkit-mask-image:none;mask-image:none}
-  .lwall{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;padding-inline:var(--pad)}
-  .lwall .marq,.lwall .marq__t{display:contents}
   .marq__t>.logo-t[aria-hidden=true],.lmk__t>span[aria-hidden=true]{display:none!important}
   .js-ok .lmk__v{margin-inline-end:0}
   .js-ok .mvb{display:none}
+}
+
+/* ============================================================
+   Design review, round 4 (Dec 2026): links-first menus, figures
+   in a row, logo groups, key results on projects.
+   ============================================================ */
+
+/* ---- drop-downs: links first, picture as a small strip below ---- */
+.dd__in{display:block;width:540px;padding:14px}
+.dd__links{columns:2;column-gap:8px}
+.dd__links a{break-inside:avoid;padding:12px 14px;font-size:.93rem;font-weight:500;line-height:1.35;color:#fff}
+.dd__links a:hover,.dd__links a:focus-visible{background:rgba(255,255,255,.1);padding-inline-start:14px;color:#fff}
+.dd__feat{min-height:0;align-items:center;gap:14px;margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);transition:background .25s}
+.dd__feat:hover,.dd__feat:focus-visible{background:rgba(255,255,255,.1)}
+.dd__feat::after{content:none}
+.dd__feat img{position:static;flex:none;width:84px;height:54px;border-radius:10px}
+.dd__feat:hover img{transform:none}
+.dd__feat span{gap:3px;min-width:0}
+.dd__feat small{color:var(--green-2)}
+.dd__feat b{font-size:.84rem;color:rgba(255,255,255,.86)}
+
+/* ---- key figures: four across, each with its own space and a line of context ---- */
+.ptp__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ptp__list li{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(18px,2.4vw,40px);border-inline-start:1px solid var(--line)}
+.ptp__list li:first-child{padding-inline-start:0;border-inline-start:0}
+.ptp__list li:last-child{padding-inline-end:0}
+.ptp__n{align-self:flex-start;justify-self:auto;padding:0;font-size:clamp(3.6rem,6.6vw,6.6rem)}
+.ptp__lab{display:block;padding:0;border:0;margin-top:clamp(26px,3vw,44px);font-weight:600;font-size:clamp(.98rem,1.2vw,1.12rem)}
+.ptp__d{display:block;margin-top:10px;max-width:26ch;font-size:.88rem;line-height:1.6;color:var(--muted)}
+@media(max-width:1000px){
+  .ptp__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(44px,8vw,64px)}
+  .ptp__list li:nth-child(odd){padding-inline-start:0;border-inline-start:0}
+  .ptp__list li:nth-child(even){padding-inline-end:0}
+}
+@media(max-width:700px){
+  .ptp__list li{grid-template-columns:none}
+  .ptp__n{font-size:clamp(3.2rem,17vw,4.6rem)}
+  .ptp__lab{padding:0;margin-top:20px}
+  .ptp__d{font-size:.84rem}
+}
+
+/* ---- client logos: still groups with arrows ---- */
+.lg__t{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 6*14px)/7);gap:14px;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.lg__t::-webkit-scrollbar{display:none}
+.lg__t .logo-t{width:auto;height:auto;aspect-ratio:207/118;margin:0;padding:6px 12px;scroll-snap-align:start}
+.lg__t .logo-t:hover{transform:none}
+.lg__c{display:none;align-items:center;gap:10px}
+.js-ok .lg__c{display:flex}
+.lg__b{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(43,43,43,.28)}
+.lg__b:hover{background:var(--char);color:#fff}
+.lg__b:disabled{opacity:.35;pointer-events:none}
+[dir=rtl] .lg__b svg{transform:scaleX(-1)}
+.lg__s{min-width:44px;text-align:center;font-size:.8rem;font-weight:600;color:var(--muted);direction:ltr}
+@media(max-width:1100px){.lg__t{grid-auto-columns:calc((100% - 3*14px)/4)}}
+@media(max-width:700px){
+  .lg__t{grid-template-rows:repeat(3,auto);grid-auto-columns:calc((100% - 10px)/2);gap:10px}
+  .trust__a{width:100%;justify-content:space-between;flex-direction:row-reverse}
+}
+
+/* ---- projects: the key result on the card, and first when opened ---- */
+.pj::after{background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(0,0,0,.62) 62%,rgba(0,0,0,.9))}
+.pj__r{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.92rem;font-weight:500;line-height:1.4;color:#fff}
+.pj__r svg{flex:none;margin-top:2px;color:var(--green-2)}
+.cs__img{aspect-ratio:auto;height:clamp(150px,26vh,250px)}
+.cs__b{padding-top:clamp(22px,3vw,34px)}
+.cs__b h3{margin-bottom:14px}
+.cs__d{margin-bottom:24px}
+.cs__key{padding:20px 24px;border-radius:18px;background:var(--green-soft);margin-bottom:28px}
+.cs__key small{display:block;font-family:var(--fh);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-t)}
+.cs__key b{display:block;margin:8px 0 4px;font-family:var(--fh);font-weight:500;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2}
+.cs__key p{font-size:.92rem;line-height:1.6;color:#434343}
+.cs__cols h4{color:var(--green-t)}
+.cs__foot{justify-content:flex-start}
+[dir=rtl] .cs__key small,[dir=rtl] .cs__cols h4{letter-spacing:0}
+
+/* ============================================================
+   Full-width layout (Dec 2026): content fills the screen on
+   large monitors. Laptops up to 1440px and phones are unchanged,
+   apart from the hero, which fills the first screen from 901px.
+   ============================================================ */
+@media(min-width:1441px){
+  :root{--max:100vw;--pad:clamp(56px,4.6vw,130px)}
+  /* page headers: text and photo side by side, same height */
+  .phero__grid{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .phero__txt{align-self:end}
+  .phero__img{aspect-ratio:auto;min-height:clamp(440px,26vw,680px);height:100%}
+  .ahero{display:grid;grid-template-columns:1.15fr 1fr;align-items:end}
+  .ahero .wrap{width:100%;margin:0}
+  .ahero .wrap:first-child{padding-inline-end:clamp(40px,4vw,90px);padding-bottom:clamp(120px,17vw,280px)}
+  .ahero .wrap:nth-child(2){padding-inline-start:0;height:100%}
+  .ahero .wrap:only-child{grid-column:1/-1}
+  .ahero__img{aspect-ratio:auto;margin-top:0;height:100%;min-height:clamp(440px,26vw,680px)}
+  .phero__img,.ahero__img{position:relative}
+  .phero__img img,.ahero__img img{position:absolute;inset:0}
+  .psec__head .link-u,.psec__head .more-row{justify-self:end;margin:0}
+  /* home: tall photos stay inside one screen */
+  .hx__h{font-size:clamp(3.3rem,3.85vw,5rem)}
+  .hx__p{font-size:1.02rem;max-width:40ch}
+  .whox__media{aspect-ratio:664/980}
+  .sus__img{aspect-ratio:1/1}
+  .sus__grid{grid-template-columns:1.2fr 1fr}
+  /* article and case study pages: heading left, text beside it, facts on the right */
+  .awrap{grid-template-columns:minmax(0,1fr) clamp(340px,22vw,520px);gap:clamp(56px,5vw,120px)}
+  .aprose{max-width:none;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);column-gap:clamp(40px,3.6vw,90px);align-items:start}
+  .aprose>*{grid-column:2;max-width:72ch}
+  .aprose>h2{grid-column:1;margin:clamp(30px,3vw,56px) 0 0}
+  .aprose>h2+*,.aprose>h2+.dots{margin-top:calc(clamp(30px,3vw,56px) + 2px)}
+  .aprose>h2:first-child,.aprose>h2:first-child+*{margin-top:0}
+  .legal{max-width:none;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);column-gap:clamp(40px,3.6vw,90px);align-items:start}
+  .legal>*{grid-column:2;max-width:80ch}
+  .legal>.h-s{grid-column:1;margin:34px 0 0}
+  .legal>.h-s+*{margin-top:32px}
+  .legal>.h-s:first-child,.legal>.h-s:first-child+*{margin-top:0}
+  .tvwrap{max-width:clamp(1100px,72vw,1700px)}
+}
+@media(min-width:1600px){
+  /* four cards a row, unless that would leave a gap: 2 fill two columns, 3, 5, 6 and 9 fill three */
+  .pgrid,.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  :is(.pgrid,.cgrid):has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.pgrid,.cgrid):is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(.cats,.tiles--3):is(:has(>:nth-child(4):last-child),:has(>:nth-child(7):last-child),:has(>:nth-child(8):last-child)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* very large screens: text grows with the page */
+@media(min-width:1921px){html{font-size:clamp(16px,.8333vw,24px)}body{font-size:1rem}}
+/* hero fills the first screen */
+@media(min-width:901px){
+  .hx__in{min-height:max(620px,100svh)}
+  /* buttons under a heading start where the heading starts */
+  .psec__head+.more-row{justify-content:flex-start}
 }
