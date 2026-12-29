@@ -9,6 +9,10 @@ const lang=html.lang==='ar'?'ar':(String(html.lang||'').slice(0,2)==='zh'?'zh':'
 const hasG=!!(window.gsap&&window.ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* .js-ok tells the CSS that this script is running. Until then nothing moves on its own, and after
+   4 s the CSS shows any content still waiting to animate in, so a failed script never hides the page. */
+const ready=()=>html.classList.add('js-ok');
+if(performance.now()>4000)html.classList.remove('js-anim');
 const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ui=k=>(UI[lang]&&UI[lang][k]!=null)?UI[lang][k]:UI.en[k];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -46,7 +50,7 @@ if(hasG&&window.Lenis&&!reduce){
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0);
 }
-$$('.ovl__box,.mega,.srch__res,.hs__res').forEach(e=>e.setAttribute('data-lenis-prevent',''));
+$$('.ovl__box,.mega,.srch__res').forEach(e=>e.setAttribute('data-lenis-prevent',''));
 const lockScroll=on=>{if(lenis){on?lenis.stop():lenis.start()}document.body.style.overflow=on?'hidden':''};
 const hdrOff=()=>($('.subnav')?125:80);
 let revealPass=()=>{};
@@ -101,7 +105,7 @@ if(html.classList.contains('tr-in'))setTimeout(()=>html.classList.remove('tr-in'
 /* ---------- sub-navigation highlight ---------- */
 const snLinks=$$('.subnav a');
 if(snLinks.length&&'IntersectionObserver' in window){
-  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){snLinks.forEach(l=>l.classList.toggle('on',l.dataset.sn===en.target.id));const on=snLinks.find(l=>l.dataset.sn===en.target.id);if(on){const p=on.parentElement;p.scrollTo({left:on.offsetLeft-p.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){snLinks.forEach(l=>l.classList.toggle('on',l.dataset.sn===en.target.id));const on=snLinks.find(l=>l.dataset.sn===en.target.id);if(on){const p=on.parentElement;p.scrollTo({left:on.offsetLeft-p.clientWidth/2+on.offsetWidth/2,behavior:reduce?'auto':'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
   snLinks.forEach(l=>{const s=document.getElementById(l.dataset.sn);if(s)obs.observe(s)});
 }
 
@@ -120,13 +124,13 @@ const hdr=$('#hdr');let lastY=0;const toTop=$('#toTop');
 const onScroll=()=>{
   const y=scrollY;
   hdr.classList.toggle('solid',y>40);
-  if(!html.classList.contains('menu-open')&&!(document.activeElement&&document.activeElement.id==='hsIn'))hdr.classList.toggle('hide',y>lastY&&y>400);
+  if(!html.classList.contains('menu-open'))hdr.classList.toggle('hide',y>lastY&&y>400);
   html.classList.toggle('hdr-hidden',hdr.classList.contains('hide'));
   if(toTop)toTop.classList.toggle('show',y>900);
   lastY=y;
 };
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(toTop)toTop.addEventListener('click',()=>{if(lenis)lenis.scrollTo(0,{duration:1.4});else scrollTo({top:0,behavior:'smooth'})});
+if(toTop)toTop.addEventListener('click',()=>{if(lenis)lenis.scrollTo(0,{duration:1.4});else scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 
 /* ---------- desktop dropdowns ---------- */
 const nvs=$$('.nv');
@@ -273,14 +277,15 @@ tabFilter('#cTabs','#cGrid .case','c',pager('cGrid'));
 tabFilter('#aTabs','#aGrid .art','a',pager('aGrid'));
 
 /* ---------- home: projects grid + case modal ---------- */
+const escA=a=>a?String(a[lang]||a.en).replace(/&/g,'&amp;').replace(/"/g,'&quot;'):'';
 const pjgrid=$('#pjgrid');let pjCat='all';
 function renderProjects(){
   $('#pjTabs').innerHTML=PJCATS.map(c=>`<button type="button" class="fbtn${c.id===pjCat?' on':''}" data-pj="${c.id}">${c[lang]}</button>`).join('');
-  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${(p.t[lang]||p.t.en).replace(/"/g,'&quot;')}"><img src="${p.img}" alt="" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</span><span>${(p.loc[lang]||p.loc.en)}</span></div><h3>${(p.t[lang]||p.t.en)}</h3></article>`).join('');
+  pjgrid.innerHTML=PROJECTS.map((p,i)=>`<article class="pj${pjCat!=='all'&&p.c!==pjCat?' out':''}" data-i="${i}" data-cur-k="view" tabindex="0" role="button" aria-label="${(p.t[lang]||p.t.en).replace(/"/g,'&quot;')}"><img src="${p.img}" alt="${escA(p.alt)}" loading="lazy"><span class="go">${ARR}</span><div class="tg"><span>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</span><span>${(p.loc[lang]||p.loc.en)}</span></div><h3>${(p.t[lang]||p.t.en)}</h3></article>`).join('');
 }
 function openCase(i){
   const p=PROJECTS[i];
-  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt=""></div><div class="cs__b"><span class="eyebrow"><i></i>${ui('cs')} · ${(p.loc[lang]||p.loc.en)}</span><h3>${(p.t[lang]||p.t.en)}</h3><p class="lead" style="margin-bottom:22px">${p.d[lang]}</p><div class="cs__cols"><div><h4>${ui('ind')}</h4><p>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</p></div><div><h4>${lang==='ar'?'الموقع':'Location'}</h4><p>${(p.loc[lang]||p.loc.en)}</p></div><div><h4>${lang==='ar'?'المنتج':'Product'}</h4><p class="ltr">${p.p}</p></div></div><div class="cs__foot"><a class="btn btn--line" href="${R+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a><a class="btn" href="${contactUrl('consult')}" data-consult><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+  $('#csBody').innerHTML=`<div class="cs__img"><img src="${p.img}" alt="${escA(p.alt)}"></div><div class="cs__b"><span class="eyebrow"><i></i>${ui('cs')} · ${(p.loc[lang]||p.loc.en)}</span><h3>${(p.t[lang]||p.t.en)}</h3><p class="lead" style="margin-bottom:22px">${p.d[lang]}</p><div class="cs__cols"><div><h4>${ui('ind')}</h4><p>${PJCATS.find(c=>c.id===p.c)[lang]||PJCATS.find(c=>c.id===p.c).en}</p></div><div><h4>${lang==='ar'?'الموقع':'Location'}</h4><p>${(p.loc[lang]||p.loc.en)}</p></div><div><h4>${lang==='ar'?'المنتج':'Product'}</h4><p class="ltr">${p.p}</p></div></div><div class="cs__foot"><a class="btn btn--line" href="${R+p.u}"><span class="t"><span>${ui('caseRead')}</span></span><span class="ic">${ARR}</span></a><a class="btn" href="${contactUrl('consult')}" data-consult><span class="t"><span>${ui('sim')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
   openOvl('#csModal');
 }
 if(pjgrid){
@@ -306,10 +311,10 @@ function openDrawer(type,i){
   let h='';
   if(type==='sol'){
     const d=SOLS[i-1];
-    h=`<div class="dr__img"><img src="${d.img}" alt=""><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('sol')}</span><h3>${t('s'+i+'.t')}</h3><p>${t('s'+i+'.p')}</p><h4>${ui('incl')}</h4><ul class="dr__list">${(d.inc[lang]||d.inc.en).map(x=>`<li>${CHECK}<span>${x}</span></li>`).join('')}</ul><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+SOLR[i-1]}"><span class="t"><span>${ui('more')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+    h=`<div class="dr__img"><img src="${d.img}" alt="${escA(d.alt)}"><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('sol')}</span><h3>${t('s'+i+'.t')}</h3><p>${t('s'+i+'.p')}</p><h4>${ui('incl')}</h4><ul class="dr__list">${(d.inc[lang]||d.inc.en).map(x=>`<li>${CHECK}<span>${x}</span></li>`).join('')}</ul><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+SOLR[i-1]}"><span class="t"><span>${ui('moreSol')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
   }else{
     const d=INDS[i-1];
-    h=`<div class="dr__img"><img src="${d.img}" alt=""><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('ind')}</span><h3>${t('i'+i+'.t')}</h3><p>${t('i'+i+'.p')}</p><h4>${ui('apps')}</h4><div class="dr__chips">${['a','b','c'].map(k=>`<span>${t('i'+i+'.'+k)}</span>`).join('')}</div><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+(INDR[d.route]||'industries/')}"><span class="t"><span>${ui('more')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
+    h=`<div class="dr__img"><img src="${d.img}" alt="${escA(d.alt)}"><span class="n">0${i}</span></div><div class="dr__b"><span class="eyebrow"><i></i>${ui('ind')}</span><h3>${t('i'+i+'.t')}</h3><p>${t('i'+i+'.p')}</p><h4>${ui('apps')}</h4><div class="dr__chips">${['a','b','c'].map(k=>`<span>${t('i'+i+'.'+k)}</span>`).join('')}</div><h4>${ui('recs')}</h4>${recList(d.recs)}<div class="dr__cta"><a class="btn" href="${contactUrl('consult')}"><span class="t"><span>${ui('consult')}</span></span><span class="ic">${ARR}</span></a><a class="btn btn--line" href="${LR+(INDR[d.route]||'industries/')}"><span class="t"><span>${ui('moreInd')}</span></span><span class="ic">${ARR}</span></a></div></div>`;
   }
   $('#drBody').innerHTML=h;$('#drawer .ovl__box').scrollTop=0;
   const o=$('#drawer');lastFocus=document.activeElement;o.classList.add('open');lockScroll(true);
@@ -416,7 +421,7 @@ $$('.gate').forEach(g=>{
   f.addEventListener('input',e=>{const x=e.target.closest('.fld');if(x)x.classList.remove('err')});
 });
 
-/* ---------- site search (header bar + overlay) — index is loaded on first use ---------- */
+/* ---------- site search (header icon opens the overlay) — index is loaded on first use ---------- */
 let SIDX=null,sidxP=null;
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function loadIndex(){
@@ -426,19 +431,22 @@ function loadIndex(){
   return sidxP;
 }
 function doSearch(q){
-  const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!terms.length||!SIDX)return[];
+  const nz=x=>String(x).toLowerCase().replace(/[®™]/g,'');
+  const terms=nz(q).trim().split(/\s+/).filter(Boolean);if(!terms.length||!SIDX)return[];
   const Q=terms.join(' ');
-  return SIDX.map(o=>{const T=o.t.toLowerCase(),S=(o.k||'').toLowerCase(),K=(o.k+' '+o.x+' '+o.c).toLowerCase();let sc=0;
+  return SIDX.map(o=>{const T=nz(o.t),S=nz(o.k||''),K=nz(o.k+' '+o.x+' '+o.c);let sc=0;
     for(const w of terms){if(T.includes(w))sc+=T.startsWith(w)?7:4;else if(S.includes(w))sc+=2;else if(K.includes(w))sc+=1;else return null}
     if(T===Q)sc+=10;if(T.includes(Q))sc+=6;else if(K.includes(Q))sc+=3;if(!o.u.includes('#'))sc+=1;return {o,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,12).map(x=>x.o);
 }
 function hl(s,q){let out=escH(s);q.trim().split(/\s+/).filter(w=>w.length>1).forEach(w=>{out=out.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return out}
 function snip(o,q){const w=q.trim().split(/\s+/)[0].toLowerCase();const x=o.x||'';const i=x.toLowerCase().indexOf(w);const s=i>50?'…'+x.slice(i-40,i+120):x.slice(0,150);return hl(s,q)}
 function renderRes(box,q){
+  const st=$('#gStat');if(st&&!q.trim())st.textContent='';
   if(!q.trim()){box.innerHTML=`<div class="sr-h">${ui('popular')}</div><div class="sr-sugg">${ui('sugg').map(x=>`<button type="button" data-sugg="${escH(x)}">${escH(x)}</button>`).join('')}</div>`;return}
   loadIndex().then(()=>{
     const r=doSearch(q);
-    box.innerHTML=r.length?`<div class="sr-h">${ui('results')}</div>`+r.map((o,i)=>`<a class="sr-i${i?'':' act'}" href="${R+o.u}" role="option"><small>${escH(o.c)}</small><b>${hl(o.t,q)}</b><span>${snip(o,q)}</span></a>`).join(''):`<div class="sr-none">${ui('sNone')}</div>`;
+    box.innerHTML=r.length?`<div class="sr-h">${ui('results')}</div>`+r.map((o,i)=>`<a class="sr-i${i?'':' act'}" href="${R+o.u}"><small>${escH(o.c)}</small><b>${hl(o.t,q)}</b><span>${snip(o,q)}</span></a>`).join(''):`<div class="sr-none">${ui('sNone')}</div>`;
+    if(st)st.textContent=r.length?ui('sCount')(r.length):ui('sNone');
   });
 }
 function keyNav(e,box){
@@ -447,30 +455,18 @@ function keyNav(e,box){
   else if(e.key==='Enter'){e.preventDefault();const b=items[i>=0?i:0];if(b)goRes(b)}
 }
 function goRes(a){
-  closeHs();closeAll();
+  closeAll();
   const u=new URL(a.href,location.href);
   if(u.pathname===location.pathname&&u.hash){const el=document.getElementById(u.hash.slice(1));history.replaceState(null,'',u.hash);if(el)setTimeout(()=>goTo(el),300);return}
   leave(a.href);
 }
-const hs=$('#hs'),hsIn=$('#hsIn'),hsRes=$('#hsRes');
-function openHs(){hs.classList.add('open');hsIn.setAttribute('aria-expanded','true');renderRes(hsRes,hsIn.value);loadIndex()}
-function closeHs(){if(!hs)return;hs.classList.remove('open');hsIn.setAttribute('aria-expanded','false')}
-if(hs){
-  hsIn.addEventListener('focus',openHs);
-  let hsT;hsIn.addEventListener('input',()=>{clearTimeout(hsT);hsT=setTimeout(()=>{hs.classList.add('open');renderRes(hsRes,hsIn.value)},90)});
-  hsIn.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHs();hsIn.blur();return}keyNav(e,hsRes)});
-  hsRes.addEventListener('mousedown',e=>e.preventDefault());
-  hsRes.addEventListener('click',e=>{const sg=e.target.closest('[data-sugg]');if(sg){hsIn.value=sg.dataset.sugg;renderRes(hsRes,hsIn.value);hsIn.focus();return}const b=e.target.closest('.sr-i');if(b){e.preventDefault();e.stopPropagation();hsIn.blur();goRes(b)}});
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#hs'))closeHs()});
-}
 const gIn=$('#gSearch'),gRes=$('#gRes');
-function openSearch(){openOvl('#srchModal');gIn.value='';renderRes(gRes,'');loadIndex();setTimeout(()=>gIn.focus(),80)}
+function openSearch(){if($('#srchModal').classList.contains('open')){gIn.focus();return}openOvl('#srchModal');gIn.value='';renderRes(gRes,'');loadIndex();setTimeout(()=>gIn.focus(),80)}
 $('#openSearch').addEventListener('click',openSearch);
-gIn.setAttribute('aria-label',$('#hsIn')?$('#hsIn').getAttribute('aria-label'):'Search');
 let gT;gIn.addEventListener('input',()=>{clearTimeout(gT);gT=setTimeout(()=>renderRes(gRes,gIn.value),90)});
 gIn.addEventListener('keydown',e=>keyNav(e,gRes));
 gRes.addEventListener('click',e=>{const sg=e.target.closest('[data-sugg]');if(sg){gIn.value=sg.dataset.sugg;renderRes(gRes,gIn.value);gIn.focus();return}const b=e.target.closest('.sr-i');if(b){e.preventDefault();e.stopPropagation();gIn.blur();goRes(b)}});
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();if(hs&&hs.offsetParent){hsIn.focus()}else openSearch()}},true);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();openSearch()}},true);
 
 /* ---------- YouTube modal ---------- */
 const ytF=$('#ytFrame');
@@ -585,13 +581,19 @@ sndLabel();
 const loadV=v=>{if(!v.getAttribute('src')){v.src=innerWidth<=900?v.dataset.mob:v.dataset.full;v.load()}};
 if('IntersectionObserver' in window){
   const vo=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;
-    if(en.isIntersecting){loadV(v);if(!reduce||!v.muted)playSafe(v)}else if(v.getAttribute('src')){v.pause()}}),{rootMargin:'200px 0px',threshold:.01});
+    if(en.isIntersecting){if(v._stop)return;loadV(v);if(!reduce||!v.muted)playSafe(v)}else if(v.getAttribute('src')){v.pause()}}),{rootMargin:'200px 0px',threshold:.01});
   tvids.forEach(v=>vo.observe(v));
-}else tvids.forEach(v=>{loadV(v);playSafe(v)});
+}else if(!reduce)tvids.forEach(v=>{loadV(v);playSafe(v)});
 tvids.forEach(v=>{
   const st=+(v.dataset.start||0);
   v.addEventListener('loadedmetadata',()=>{if(st&&v.currentTime<st)v.currentTime=st},{once:true});
-  v.addEventListener('ended',()=>{v.currentTime=st;playSafe(v)});
+  v.addEventListener('ended',()=>{v.currentTime=st;if(!v._stop)playSafe(v)});
+  /* moving pictures can be stopped: a play / pause button on every looping video */
+  const pb=document.createElement('button');pb.type='button';pb.className='vpp';
+  pb.innerHTML='<svg aria-hidden="true" class="mvb__p" width="14" height="14" viewBox="0 0 12 12" fill="currentColor"><rect x="1.4" y="1" width="3.4" height="10" rx="1"/><rect x="7.2" y="1" width="3.4" height="10" rx="1"/></svg><svg aria-hidden="true" class="mvb__r" width="14" height="14" viewBox="0 0 12 12" fill="currentColor"><path d="M2.6 1.2v9.6L10.6 6z"/></svg>';
+  const pbUpd=()=>{const on=!v.paused;pb.classList.toggle('is-off',!on);pb.setAttribute('aria-label',(on?ui('vPause'):ui('vPlay'))+' — '+(v.getAttribute('aria-label')||''))};
+  pb.addEventListener('click',e=>{e.stopPropagation();if(v.paused){v._stop=false;loadV(v);playSafe(v)}else{v._stop=true;v.pause()}});
+  v.addEventListener('play',pbUpd);v.addEventListener('pause',pbUpd);v.parentElement.append(pb);pbUpd();
   const bar=$('.tprog i',v.parentElement);
   if(bar)v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform=`scaleX(${v.currentTime/v.duration})`});
 });
@@ -599,10 +601,20 @@ $$('.snd').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
   const v=$('video',b.parentElement),turnOn=v.muted;
   tvids.forEach(o=>{if(o!==v){o.muted=true;const s=$('.snd',o.parentElement);if(s)s.setAttribute('aria-pressed','false')}});
-  loadV(v);v.muted=!turnOn;if(turnOn){v.volume=1;playSafe(v)}
+  loadV(v);v.muted=!turnOn;if(turnOn){v.volume=1;v._stop=false;playSafe(v)}
   b.setAttribute('aria-pressed',String(turnOn));sndLabel();
 }));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tvids.forEach(v=>v.pause())});
+
+/* ---------- pause / play for the moving logo and project strips ---------- */
+$$('[data-mv]').forEach(b=>{
+  const box=b.closest('[data-mvbox]'),txt=$('.mvb__t',b);if(!box)return;
+  b.addEventListener('click',()=>{
+    const off=box.classList.toggle('mvb-off');b.classList.toggle('is-off',off);
+    b.setAttribute('aria-label',off?b.dataset.r:b.dataset.p);
+    if(txt)txt.textContent=off?txt.dataset.r:txt.dataset.p;
+  });
+});
 
 /* ---------- accordions (mobile menu + footer) ---------- */
 $$('.mega__cols>div,.fcols>div').forEach(d=>{const h=$('h4,h5',d);if(!h)return;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
@@ -620,7 +632,7 @@ if(track){
   const maxS=()=>track.scrollWidth-track.clientWidth;
   const upd=()=>{const m=maxS(),x=Math.abs(track.scrollLeft),p=m>0?x/m:0;prog.style.transform=`scaleX(${Math.max(.04,p)})`;prev.disabled=x<4;next.disabled=x>m-4};
   track.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-  const step=dir=>{const c=$('.icard',track);const w=c?c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||20):400;track.scrollBy({left:dir*w*(html.dir==='rtl'?-1:1),behavior:'smooth'})};
+  const step=dir=>{const c=$('.icard',track);const w=c?c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||20):400;track.scrollBy({left:dir*w*(html.dir==='rtl'?-1:1),behavior:reduce?'auto':'smooth'})};
   prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
   let dX=0,dS=0,dragging=false;
   track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;dragMoved=false;dX=e.clientX;dS=track.scrollLeft});
@@ -665,7 +677,7 @@ if(hasG&&fine&&!reduce){
   });
 }
 
-if(!hasG||reduce){initialAnchor();return}
+if(!hasG||reduce){ready();initialAnchor();return}
 
 /* =========================================================
    GSAP — Framer-style motion
@@ -797,10 +809,6 @@ $$('[data-par]').forEach(img=>{
   const a=+img.dataset.par;gsap.set(img,{scale:1.2});
   gsap.fromTo(img,{yPercent:-a},{yPercent:a,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
 });
-$$('[data-count]').forEach(el=>{
-  const end=+el.dataset.count,from=+(el.dataset.from||0),o={v:from};
-  ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:2.2,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)})});
-});
 if($('.sol')&&!mob)gsap.from('.sol',{borderRadius:'0px',scrollTrigger:{trigger:'.sol',start:'top bottom',end:'top 40%',scrub:true}});
 if(track)gsap.fromTo('.icard',{opacity:0,x:80},{opacity:1,x:0,duration:1.2,stagger:.08,ease,scrollTrigger:{trigger:'#indTrack',start:'top 85%'}});
 if($$('.pj,.pcard,.sample').length)gsap.set('.pj,.pcard,.sample',{opacity:0});
@@ -877,36 +885,18 @@ if(marq&&!mob)ScrollTrigger.create({onUpdate:s=>{const v=gsap.utils.clamp(-6,6,s
   },true);
 })();
 
-initialAnchor();
+ready();initialAnchor();
 addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash)setTimeout(initialAnchor,100)});
 })();
 
-/* ---------- stat band: count up once, when scrolled into view ---------- */
+/* ---------- key figures: the real values are in the page and always visible.
+   Scrolling only slides each row into place; the numbers are never replaced or counted from zero. ---------- */
 (function () {
-  var ns = [].slice.call(document.querySelectorAll('.ptp__n'));
-  if (!ns.length) return;
+  var rows = [].slice.call(document.querySelectorAll('.ptp__list li'));
+  if (!rows.length || !('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-
-  ns.forEach(function (el) { el.setAttribute('data-to', el.textContent.trim()); });
-
-  function run(el) {
-    if (el.getAttribute('data-done')) return;
-    el.setAttribute('data-done', '1');
-    var txt = el.getAttribute('data-to'), to = parseInt(txt, 10);
-    if (isNaN(to)) return;
-    var t0 = 0, dur = 1400;
-    function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / dur);
-      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
-    }
-    requestAnimationFrame(step);
-  }
-
-  if (!('IntersectionObserver' in window)) { ns.forEach(run); return; }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
-  }, { threshold: .25 });
-  ns.forEach(function (el) { io.observe(el); });
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .35 });
+  rows.forEach(function (el) { io.observe(el); });
 })();

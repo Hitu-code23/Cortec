@@ -184,7 +184,6 @@
 /* home header: same charcoal bar as every other page (the hero below it is light) */
 body:has(.hx) .hdr::before,body:has(.phero) .hdr::before{opacity:1;background:var(--char-3)}
 
-/* numbers count up when they come into view */
 .ptp__n{font-variant-numeric:tabular-nums}
 
 /* ---- logo: "MIDDLE EAST" follows the surface it sits on ---- */
@@ -261,3 +260,106 @@ body:has(.hx) .hdr::before,body:has(.phero) .hdr::before{opacity:1;background:va
 .ckm__x:hover{background:rgba(255,255,255,.08)}
 .ckm :focus-visible{outline-color:#fff}
 html.ckm-open{overflow:hidden}
+
+/* ============================================================
+   Design review, round 3 (Dec 2026): search icon, pause controls,
+   steady key figures, reduced motion, and a safety net.
+   ============================================================ */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- search: a compact icon at every size, opening the overlay ---- */
+.icb.srch-btn{display:grid}
+/* the freed space keeps the main button in the bar on small laptops too */
+.hdr__act>*{flex:none}
+@media(min-width:1181px) and (max-width:1300px){
+  .hdr__cta{display:inline-flex}
+  .hdr__cta.btn--sm{padding:0 18px}
+  .hdr__cta .ic{display:none}
+  .hdr .nv__a{padding:8px 7px}
+  .hdr .lang{padding:0 12px}
+}
+.srch__in{padding:16px 18px 14px 22px;gap:14px}
+[dir=rtl] .srch__in{padding:16px 22px 14px 18px}
+.srch__in>svg{flex:none;color:var(--green-t)}
+.srch__f{flex:1;min-width:0}
+.srch__in .fieldlab{position:static;color:var(--muted);margin:0 0 2px}
+.srch__in input{display:block;width:100%;height:32px;padding:0;background:none;color:var(--ink)}
+.srch__in input::-webkit-search-cancel-button{display:none}
+.srch__in:focus-within{box-shadow:inset 0 -2px 0 var(--green-a)}
+.srch__x{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--paper);transition:background .25s}
+.srch__x:hover{background:var(--ash)}
+.srch__res .sr-i{align-items:stretch;justify-content:flex-start;gap:3px}
+
+/* the logo sat on half pixels, which shaved the bottom off "MIDDLE EAST" on normal screens */
+.hdr .logo{width:184px}
+.hdr .logo svg{height:38px}
+@media(max-width:600px){.hdr .logo{width:116px}.hdr .logo svg{height:24px}}
+
+/* phone bar: room for the longer main label */
+@media(max-width:480px){
+  .mbar a{padding:0 10px;gap:6px}
+  .mbar a.q svg{display:none}
+}
+@media(max-width:379px){
+  .mbar a:not(.q){width:48px;padding:0}
+  .mbar a:not(.q) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* ---- pause / play buttons for anything that moves by itself ---- */
+.mvb{display:none;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:.78rem;font-weight:600;
+  color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,box-shadow .25s}
+.js-ok .mvb{display:inline-flex}
+.mvb:hover{background:var(--paper)}
+.mvb svg,.vpp svg{flex:none}
+.mvb__r,.is-off>.mvb__p{display:none}
+.is-off>.mvb__r{display:block}
+.trust__a{display:flex;align-items:center;gap:22px}
+.mvb-off .marq__t,.mvb-off .lmk__t{animation-play-state:paused}
+/* on the Arabic pages the strips started from the wrong edge and ran half empty */
+.marq,.lmk__v{direction:ltr}
+/* six copies of the project names, so the band never runs out on wide screens (same speed as before) */
+.lmk__t{animation-duration:138s}
+.lmk{position:relative}
+.js-ok .lmk__v{margin-inline-end:60px}
+.mvb--i{position:absolute;top:50%;inset-inline-end:14px;transform:translateY(-50%);width:36px;padding:0;justify-content:center;
+  color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.mvb--i:hover{background:rgba(255,255,255,.16)}
+.lmk :focus-visible{outline-color:#fff}
+.vpp{position:absolute;z-index:3;right:16px;bottom:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(15,15,15,.65);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background .25s}
+.vpp:hover{background:rgba(15,15,15,.88)}
+.vpp:focus-visible{outline-color:#fff}
+[dir=rtl] .vpp{right:auto;left:16px}
+
+/* ---- key figures: always readable, only their position moves ---- */
+.js-ok .ptp__list li>*{transition:transform .9s var(--ease)}
+.js-ok .ptp__list li:not(.in)>.ptp__n{transform:translateY(22px)}
+
+/* ---- closing block on the home page: primary circle, secondary quotation ---- */
+.exp__q{margin-top:18px}
+.exp__q .t{direction:inherit}
+.exp .exp__contact a.exp__q{display:inline-flex;font-family:var(--fb);font-size:.8rem;font-weight:600;padding:0 8px 0 20px;direction:inherit}
+[dir=rtl] .exp .exp__contact a.exp__q{padding:0 20px 0 8px}
+.exp .exp__contact a.exp__q:hover{color:#fff}
+
+/* the primary label is longer than the old one: keep it on two lines inside the circle */
+.magnet span{max-width:9.5ch;margin-inline:auto}
+
+/* ---- nothing moves until the script that can stop it is running ---- */
+html:not(.js-ok) .marq__t,html:not(.js-ok) .lmk__t{animation:none}
+
+/* ---- safety net: if the script is blocked or fails, waiting content appears by itself ---- */
+@keyframes cxSafe{to{opacity:1;transform:none;filter:none;clip-path:none}}
+.js-anim:not(.js-ok) [data-fade],.js-anim:not(.js-ok) [data-clip],.js-anim:not(.js-ok) [data-split] .w>span{animation:cxSafe .5s 4s both}
+
+/* ---- reduced motion: no loops, and the strips become plain, complete lists ---- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .marq__t,.lmk__t{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center}
+  .marq,.lmk__v{-webkit-mask-image:none;mask-image:none}
+  .lwall{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;padding-inline:var(--pad)}
+  .lwall .marq,.lwall .marq__t{display:contents}
+  .marq__t>.logo-t[aria-hidden=true],.lmk__t>span[aria-hidden=true]{display:none!important}
+  .js-ok .lmk__v{margin-inline-end:0}
+  .js-ok .mvb{display:none}
+}
