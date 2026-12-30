@@ -496,7 +496,15 @@ function loadGTM(){
 function applyConsent(v){
   const g=v==='1'?'granted':'denied';
   gtag('consent','update',{analytics_storage:g,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  if(v==='1')loadGTM();
+  if(v==='1')loadGTM();else{clearGA();setTimeout(clearGA,1000)}
+}
+// no consent (or consent taken back): remove cookies Google already left in this browser
+function clearGA(){
+  const h=location.hostname,ds=['',h,'.'+h,'.'+h.replace(/^www\./,'')];
+  document.cookie.split(';').forEach(c=>{
+    const n=c.split('=')[0].trim();if(!/^(_ga|_gid|_gat|_gac|_gcl)/.test(n))return;
+    ds.forEach(d=>{document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')});
+  });
 }
 const ck=$('#cookie');
 const CKS=lang==='ar'?{
@@ -563,6 +571,8 @@ function ckmClose(){
 const saved=store.get('cx-cookie');
 if(saved)applyConsent(saved);else if(ck)setTimeout(()=>ck.classList.add('show'),1200);
 if(ck){
+  // first stop for keyboard users, right after the skip link
+  const sk=$('.skip');if(sk)sk.after(ck);else document.body.prepend(ck);
   const row=$('.row',ck);
   if(row&&!$('[data-ck-set]',row)){
     const sb=document.createElement('button');sb.type='button';sb.className='s';sb.setAttribute('data-ck-set','');sb.textContent=CKS.set;

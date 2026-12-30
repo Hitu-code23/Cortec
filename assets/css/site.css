@@ -491,3 +491,6 @@ html:not(.js-ok) .marq__t,html:not(.js-ok) .lmk__t{animation:none}
   /* buttons under a heading start where the heading starts */
   .psec__head+.more-row{justify-content:flex-start}
 }
+
+/* cookie banner steps aside while the mobile menu is open, and comes back when it closes */
+.menu-open .cookie.show{transform:translateY(calc(100% + 120px));visibility:hidden;transition:none}
